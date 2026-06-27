@@ -2,9 +2,7 @@
 
 ## 📌 Overview
 
-Movie Explorer is an Android application developed using **Kotlin** and **Jetpack Compose**. It allows users to browse Studio Ghibli movies, search movies, manage favorites, and securely log in using Firebase Authentication.
-
----
+Movie Explorer is an Android application developed using **Kotlin** and **Jetpack Compose**. It allows users to browse Studio Ghibli movies, search for movies, manage favorites, and securely log in using Firebase Authentication.
 
 ## ✨ Features
 
@@ -15,9 +13,8 @@ Movie Explorer is an Android application developed using **Kotlin** and **Jetpac
 * ❤️ Favorites Feature
 * 🎬 Studio Ghibli API Integration
 * 📖 Expandable Movie Details
+* 🚀 Splash Screen
 * 🎨 Modern Jetpack Compose UI
-
----
 
 ## 🛠 Technologies Used
 
@@ -29,8 +26,6 @@ Movie Explorer is an Android application developed using **Kotlin** and **Jetpac
 * Android Studio
 * Git & GitHub
 
----
-
 ## 🧪 Testing
 
 * Login Testing
@@ -40,11 +35,11 @@ Movie Explorer is an Android application developed using **Kotlin** and **Jetpac
 * Favorites Testing
 * API Testing
 
----
-
 ## 👨‍💻 Developer
 
 **Swagatika Nayak**
 
-Android Development Internship Project
-ApexPlanet Software Pvt Ltd
+---
+
+**Android Development Internship Project**
+**ApexPlanet Software Pvt. Ltd.**
