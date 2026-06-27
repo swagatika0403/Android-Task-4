@@ -38,6 +38,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.firebase.auth.FirebaseAuth
+import kotlinx.coroutines.delay
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.LaunchedEffect
 
 
 class MainActivity : ComponentActivity() {
@@ -53,17 +57,35 @@ class MainActivity : ComponentActivity() {
                 )
             }
 
+            var showSplash by remember {
+                mutableStateOf(true)
+            }
+
+            LaunchedEffect(Unit) {
+                delay(2000)
+                showSplash = false
+            }
+
             MaterialTheme {
 
-                if (loggedIn) {
-                    MovieScreen(
-                        onLogout = {
-                            loggedIn = false
+                when {
+
+                    showSplash -> {
+                        SplashScreen()
+                    }
+
+                    loggedIn -> {
+                        MovieScreen(
+                            onLogout = {
+                                loggedIn = false
+                            }
+                        )
+                    }
+
+                    else -> {
+                        LoginScreen {
+                            loggedIn = true
                         }
-                    )
-                } else {
-                    LoginScreen {
-                        loggedIn = true
                     }
                 }
             }
@@ -85,6 +107,9 @@ fun MovieScreen(
     var isLoading by remember { mutableStateOf(true) }
     var favorites by remember {
         mutableStateOf(setOf<String>())
+    }
+    var showFavorites by remember {
+        mutableStateOf(false)
     }
 
     LaunchedEffect(Unit) {
@@ -113,20 +138,39 @@ fun MovieScreen(
     ) {
 
         Text(
-            text = "🎬 Movie Explorer",
-            fontSize = 30.sp,
+            text = " Movie Explorer",
+            fontSize = 36.sp,
+            fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary
         )
 
         Text(
-            text = "Browse Studio Ghibli Movies",
-            fontSize = 14.sp
+            text = "Discover the magical world of Studio Ghibli",
+            fontSize = 16.sp,
+            color = Color.Gray
         )
-        Text(
-            text = "❤️ Favorites: ${favorites.size}",
-            fontSize = 14.sp,
-            color = Color.Red
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Start,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column {
+
+                Text(
+                    text = "❤️ Favorites",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.Red
+                )
+
+                Text(
+                    text = "${favorites.size} Movies Saved",
+                    fontSize = 13.sp,
+                    color = Color.Gray
+                )
+            }
+        }
+
 
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -135,9 +179,13 @@ fun MovieScreen(
             onClick = {
                 FirebaseAuth.getInstance().signOut()
                 onLogout()
-            }
+            },
+            shape = RoundedCornerShape(16.dp)
         ) {
-            Text("Logout")
+            Text(
+                "Logout",
+                fontWeight = FontWeight.Bold
+            )
         }
 
         OutlinedTextField(
@@ -174,14 +222,25 @@ fun MovieScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
 
-                        CircularProgressIndicator()
-
-                        Spacer(
-                            modifier = Modifier.height(12.dp)
+                        CircularProgressIndicator(
+                            color = MaterialTheme.colorScheme.primary,
+                            strokeWidth = 4.dp
                         )
 
+                        Spacer(modifier = Modifier.height(20.dp))
+
                         Text(
-                            text = "Loading Movies..."
+                            text = "🎬 Loading Movie Collection...",
+                            fontSize = 20.sp,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Text(
+                            text = "Please wait while we fetch Studio Ghibli movies.",
+                            fontSize = 14.sp,
+                            color = Color.Gray
                         )
                     }
                 }
@@ -216,6 +275,7 @@ fun MovieScreen(
 
                 LazyColumn {
 
+
                     items(filteredMovies) { movie ->
 
                         var expanded by remember {
@@ -223,12 +283,16 @@ fun MovieScreen(
                         }
 
                         Card(
+                            shape = RoundedCornerShape(20.dp),
+                            elevation = CardDefaults.cardElevation(
+                                defaultElevation = 8.dp
+                            ),
                             colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.primaryContainer
+                                containerColor = Color.White
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(bottom = 12.dp),
+                                .padding(vertical = 8.dp),
                             onClick = {
                                 expanded = !expanded
                             }
@@ -246,7 +310,8 @@ fun MovieScreen(
 
                                     Text(
                                         text = movie.title,
-                                        fontSize = 24.sp,
+                                        fontSize = 28.sp,
+                                        fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary
                                     )
 
@@ -289,7 +354,9 @@ fun MovieScreen(
 
                                     Text(
                                         text = movie.description,
-                                        fontSize = 14.sp
+                                        fontSize = 15.sp,
+                                        lineHeight = 24.sp,
+                                        color = Color.DarkGray
                                     )
                                 }
 
